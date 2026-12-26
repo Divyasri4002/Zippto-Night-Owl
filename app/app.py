@@ -51,7 +51,9 @@ night, day = base[base.night & (base.week >= 9)], base[~base.night]
 if len(night) and len(day):
     n_cm, d_cm = night.cm.mean(), day.cm.mean()
     msg = f"**Night orders {'lose' if n_cm < 0 else 'earn'} ₹{abs(n_cm):,.2f} each; day orders earn ₹{d_cm:,.2f}.** "
-    (st.error if n_cm < 0 else st.success)(msg + "Recommendation from the full 8 weeks: end the free-delivery waiver and fix Gurugram and Hyderabad nights.")
+    text = msg.replace("**", "") + "Recommendation from the full 8 weeks: end the free-delivery waiver and fix Gurugram and Hyderabad nights."
+    st.markdown("<div style='background:linear-gradient(90deg,#312E81,#0E7490);color:white;padding:18px 22px;"
+                f"border-radius:12px;font-size:18px;font-weight:600;margin-bottom:16px'>{text}</div>", unsafe_allow_html=True)
 COLORS = ["#4F46E5", "#0E7490", "#7C3AED", "#B45309", "#BE185D", "#047857"]
 for col, color, (k, v) in zip(st.columns(6), COLORS, m.items()):
     val = f"{v/1e7:,.2f} Cr" if k.startswith("GMV") else f"{v:,.0f}" if k == "Orders" else f"{v:,.2f}"
@@ -67,7 +69,7 @@ def bars(data, x, y, title, fmt=".1f"):
 
 t0, q, t1, t2, t3, t4, t5 = st.tabs(["Summary", "12 answers", "Unit economics", "What would fix it?", "Free-delivery experiment", "Trends", "Drill down"])
 with t0:
-    for col, box, title, body in zip(st.columns(3), [st.error, st.warning, st.success],
+    for col, box, title, body in zip(st.columns(3), [st.info, st.info, st.success],
         ["Do nights make money?", "Does free delivery build a habit?", "What should we do?"],
         ["**No.** Each night order lost ₹21.52, about ₹6.3 lakh over 8 weeks. Day orders earned ₹97.17 each.",
          "**Not a lasting one.** The extra night ordering fell from about 32% to about 4%. Day ordering did not change detectably.",
